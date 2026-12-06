@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kopi Kenangan Senja</title>
+
+    <!-- Fonts Google (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtbzoBE564sgoheCg2NYZXpIb-f1BrpQ1kBcNbRXSKgg&s=10"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo">Cangkir<span>Hayfa</span>.</a>
+
+      <div class="navbar-nav">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#menu" id="search-button" title="Cari Menu"><i data-feather="search"></i></a>
+        <a href="#menu" id="shopping-cart-button" title="Keranjang">
+          <i data-feather="shopping-cart"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="#" id="hamburger-menu" title="Menu"><i data-feather="menu"></i></a>
+      </div>
+    </nav>
+    <!-- Navbar end -->
+
+    <!-- Hero Section start -->
+    <section class="hero" id="home">
+      <main class="content">
+        <h1>Tuang Cerita Di <span>Hayfa</span></h1>
+        <p>
+          Biarkan hangatnya seduhan membuka ruang untuk jujur bercerita, sementara
+          aroma kopinya membuat waktu berjalan lebih pelan dan bermakna.
+        </p>
+        <a href="#menu" class="cta">Beli Sekarang</a>
+      </main>
+    </section>
+    <!-- Hero Section end -->
+
+    <!-- About Section start -->
+    <section id="about" class="about">
+      <h2><span>Tentang</span> Kami</h2>
+
+      <div class="row">
+        <div class="about-img">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtbzoBE564sgoheCg2NYZXpIb-f1BrpQ1kBcNbRXSKgg&s=10"
+            alt="Tentang disecangkir kopimu"
+          />
+        </div>
+        <div class="content">
+          <h3>Kenapa harus di Hayfa?</h3>
+          <p>
+            "Kami memilih biji kopi terbaik dan meraciknya dengan takaran yang
+            terukur, supaya aroma, rasa, dan karakternya selalu pas di setiap
+            cangkir."
+          </p>
+          <p>
+           "Ruangannya pun dirancang hangat untuk berbagai momen—mulai dari obrolan
+            santai, diskusi bareng teman, sampai fokus menyelesaikan pekerjaan."
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- About Section end -->
+
+    <!-- Menu Section start -->
+    <section id="menu" class="menu">
+      <h2><span>Menu</span> Kami</h2>
+      <p>
+        Klik menu kopi di bawah untuk memilih varian rasa, penyajian panas atau
+        dingin, dan tingkat gula.
+      </p>
+
+      <div class="row">
+        <div class="menu-card" data-menu="espresso">
+          <img
+            src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=500&q=80"
+            alt="Espresso"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Espresso -</h3>
+          <p class="menu-card-price">IDR 15K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="cappuccino">
+          <img
+            src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80"
+            alt="Cappuccino"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Cappuccino -</h3>
+          <p class="menu-card-price">IDR 20K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="latte">
+          <img
+            src="https://images.unsplash.com/photo-1561882468-9110e03e0f78?auto=format&fit=crop&w=500&q=80"
+            alt="Caffe Latte"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Caffe Latte -</h3>
+          <p class="menu-card-price">IDR 22K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="americano">
+          <img
+            src="https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=500&q=80"
+            alt="Americano"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Americano -</h3>
+          <p class="menu-card-price">IDR 18K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="gula-aren">
+          <img
+            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80"
+            alt="Kopi Gula Aren"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Kopi Gula Aren -</h3>
+          <p class="menu-card-price">IDR 19K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="macchiato">
+          <img
+            src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=500&q=80"
+            alt="Caramel Macchiato"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Caramel Macchiato -</h3>
+          <p class="menu-card-price">IDR 24K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+            
+    </section>
+    <!-- Menu Section end -->
+
+    <!-- Contact Section start -->
+    <section id="contact" class="contact">
+      <h2><span>Kontak</span> Kami</h2>
+      <p>
+        Kunjungi kedai kami di lokasi di bawah ini atau kirimkan pesan melalui
+        formulir kontak.
+      </p>
+
+      <div class="address-box">
+        <p class="address-label">Alamat Kedai:</p>
+        <p class="address-text">
+          Jl. telang kamal depan kampus UTM (Buka setiap hari 06.00 - 23.00 WIB)
+        </p>
+      </div>
+
+      <div class="row">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56347862248!2d107.57311709266248!3d-6.903444341687889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a1f93d3e815b2!2sBandung%2C%20Kota%20Bandung%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1672475714125!5m2!1sid!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="map"
+        ></iframe>
+
+        <form action="" id="contact-form">
+          <div class="input-group">
+            <i data-feather="user"></i>
+            <input type="text" placeholder="nama" required />
+          </div>
+          <div class="input-group">
+            <i data-feather="mail"></i>
+            <input type="email" placeholder="email" required />
+          </div>
+          <div class="input-group">
+            <i data-feather="phone"></i>
+            <input type="text" placeholder="no hp" required />
+          </div>
+          <button type="submit" class="btn">kirim pesan</button>
+        </form>
+      </div>
+    </section>
+    <!-- Contact Section end -->
+
+    <!-- Footer start -->
+    <footer>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><i data-feather="instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i data-feather="twitter"></i></a>
+        <a href="#" aria-label="Facebook"><i data-feather="facebook"></i></a>
+      </div>
+
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <div class="credit">
+        <p class="footer-address">Jl. telang kamal depan kampus UTM</p>
+        <p>Created by <a href="#home">Kopi Kenangan Senja</a>. | &copy; 2026.</p>
+      </div>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- Modal Pilihan Varian Rasa Start -->
+    <div class="modal" id="varian-modal">
+      <div class="modal-container">
+        <button type="button" class="close-modal" id="close-modal">&times;</button>
+
+        <div class="modal-header">
+          <img id="modal-img" src="" alt="Foto Kopi" />
+          <div>
+            <h3 id="modal-title">Nama Kopi</h3>
+            <p id="modal-desc">Deskripsi singkat menu kopi.</p>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="option-group">
+            <label>1. Pilih Varian Rasa:</label>
+            <div class="option-chips" id="flavor-options"></div>
+          </div>
+
+          <div class="option-group">
+            <label>2. Penyajian:</label>
+            <div class="option-chips" id="temp-options">
+              <button type="button" class="chip active" data-val="Ice (Dingin)">Ice (Dingin)</button>
+              <button type="button" class="chip" data-val="Hot (Panas)">Hot (Panas)</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>3. Tingkat Gula:</label>
+            <div class="option-chips" id="sugar-options">
+              <button type="button" class="chip active" data-val="Normal Sugar">Normal</button>
+              <button type="button" class="chip" data-val="Less Sugar">Less Sugar</button>
+              <button type="button" class="chip" data-val="No Sugar">Tanpa Gula</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="total-box">
+            <span>Total Harga:</span>
+            <strong id="modal-price">IDR 15.000</strong>
+          </div>
+          <button type="button" class="btn-order" id="add-to-cart-btn">
+            + Tambah ke Pesanan
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Pilihan Varian Rasa End -->
+
+    <!-- Jalankan Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Javascript -->
+    <script src="script.js"></script>
+  </body>
+</html>
