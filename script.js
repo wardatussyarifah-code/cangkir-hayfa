@@ -4,7 +4,7 @@
    Format: kode negara + nomor, tanpa +, spasi, atau tanda hubung.
    Contoh Indonesia: 6281234567890
 */
-const STORE_WHATSAPP = "6281234567890";
+const STORE_WHATSAPP = "6285895940919";
 const CART_STORAGE_KEY = "cangkirHayfaCart_v1";
 
 const products = {
@@ -72,17 +72,17 @@ const products = {
     description: "Kentang goreng renyah dengan saus cocol.",
     flavors: ["Original", "Keju", "Barbeque"], type: "food"
   },
-  "pisang-cokelat": {
+  "Samosa": {
     name: "Samosa", price: 22000,
     image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85",
-    description: "dengan isian kentang yang gurih, dan campuran sayur juga daging yang bergizi.",
-    flavors: ["kentang & sayuran", "daging sapi / kambing", "daging ayam", "keju", "abon"], type: "food"
+    description: "Pastry renyah berisi isian gurih, cocok untuk teman minum kopi.",
+    flavors: [ "pedas", "keju", "abon mayo"], type: "food"
   },
-  "roti-bakar": {
+  "Avocado Egg Toast": {
     name: "Avocado egg toast", price: 20000,
     image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=85",
     description: "Roti gandum panggang renyah dengan olesan alpukat lembut, telur mata sapi, dan taburan lada hitam.",
-    flavors: ["smoked beef", "spicy chili flakes", "original black paper", "extra cheese", "tuna mayonnaise"], type: "food"
+    flavors: ["spicy chili flakes", "extra cheese"], type: "food"
   }
 };
 
