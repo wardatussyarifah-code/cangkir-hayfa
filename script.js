@@ -1,54 +1,88 @@
 
-/* ================= PENGATURAN TOKO ================= */
-
-// Ganti dengan nomor WhatsApp admin kedai
-// Format Indonesia: 628xxxxxxxxxx
-const STORE_WHATSAPP = "6285895940919";
-
+/* ===================== PENGATURAN TOKO =====================
+   Ganti nomor di bawah dengan nomor WhatsApp admin.
+   Format: kode negara + nomor, tanpa +, spasi, atau tanda hubung.
+   Contoh Indonesia: 6281234567890
+*/
+const STORE_WHATSAPP = "6281234567890";
 const CART_STORAGE_KEY = "cangkirHayfaCart_v1";
 
 const products = {
   espresso: {
-    name: "Espresso",
-    price: 15000,
+    name: "Espresso", price: 15000,
     image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=85",
     description: "Karakter kopi pekat dengan rasa yang intens.",
     flavors: ["Original", "Vanilla", "Hazelnut"]
   },
   cappuccino: {
-    name: "Cappuccino",
-    price: 20000,
+    name: "Cappuccino", price: 20000,
     image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=85",
     description: "Espresso berpadu susu dan foam lembut.",
     flavors: ["Original", "Vanilla", "Caramel"]
   },
   latte: {
-    name: "Caffe Latte",
-    price: 22000,
+    name: "Caffe Latte", price: 22000,
     image: "https://images.unsplash.com/photo-1561882468-9110e03e0f78?auto=format&fit=crop&w=700&q=85",
     description: "Rasa espresso seimbang dengan susu creamy.",
     flavors: ["Original", "Vanilla", "Hazelnut", "Caramel"]
   },
   americano: {
-    name: "Americano",
-    price: 18000,
+    name: "Americano", price: 18000,
     image: "https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=700&q=85",
     description: "Espresso dengan air, ringan dan menyegarkan.",
     flavors: ["Original", "Citrus"]
   },
   "gula-aren": {
-    name: "Kopi Gula Aren",
-    price: 19000,
+    name: "Kopi Gula Aren", price: 19000,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85",
     description: "Perpaduan kopi, susu, dan manis gula aren.",
     flavors: ["Gula Aren Original", "Extra Aren"]
   },
   macchiato: {
-    name: "Caramel Macchiato",
-    price: 24000,
+    name: "Caramel Macchiato", price: 24000,
     image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=85",
     description: "Espresso dan susu dengan sentuhan karamel.",
     flavors: ["Caramel", "Vanilla", "Extra Caramel"]
+  },
+
+  // MAKANAN BERAT
+  "nasi-goreng-hayfa": {
+    name: "Nasi Goreng Hayfa", price: 25000,
+    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=85",
+    description: "Nasi goreng gurih dengan telur dan pelengkap.",
+    flavors: ["Reguler", "Extra Pedas"], type: "food"
+  },
+  "ayam-geprek": {
+    name: "Ayam Geprek", price: 10000,
+    image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=85",
+    description: "Ayam renyah dengan sambal pilihan dan nasi hangat.",
+    flavors: ["Sambal Original", "Sambal Extra Pedas"], type: "food"
+  },
+  "mie-goreng": {
+    name: "Mie Goreng Spesial", price: 20000,
+    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=85",
+    description: "Mie goreng berbumbu dengan sayuran dan telur.",
+    flavors: ["Reguler", "Extra Pedas"], type: "food"
+  },
+
+  // MAKANAN RINGAN
+  "kentang-goreng": {
+    name: "Kentang Goreng", price: 15000,
+    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",
+    description: "Kentang goreng renyah dengan saus cocol.",
+    flavors: ["Original", "Keju", "Barbeque"], type: "food"
+  },
+  "pisang-cokelat": {
+    name: "Samosa", price: 22000,
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85",
+    description: "dengan isian kentang yang gurih, dan campuran sayur juga daging yang bergizi.",
+    flavors: ["kentang & sayuran", "daging sapi / kambing", "daging ayam", "keju", "abon"], type: "food"
+  },
+  "roti-bakar": {
+    name: "Avocado egg toast", price: 20000,
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=85",
+    description: "Roti gandum panggang renyah dengan olesan alpukat lembut, telur mata sapi, dan taburan lada hitam.",
+    flavors: ["smoked beef", "spicy chili flakes", "original black paper", "extra cheese", "tuna mayonnaise"], type: "food"
   }
 };
 
@@ -57,11 +91,8 @@ let selectedProductId = null;
 let selectedFlavor = "";
 let toastTimer;
 
-const $ = (selector, root = document) =>
-  root.querySelector(selector);
-
-const $$ = (selector, root = document) =>
-  [...root.querySelectorAll(selector)];
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const rupiah = value =>
   new Intl.NumberFormat("id-ID", {
@@ -70,15 +101,9 @@ const rupiah = value =>
     maximumFractionDigits: 0
   }).format(value);
 
-
-/* ================= KERANJANG ================= */
-
 function loadCart() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(CART_STORAGE_KEY) || "[]"
-    );
-
+    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
     if (!Array.isArray(saved)) return [];
 
     return saved.filter(item =>
@@ -95,13 +120,133 @@ function loadCart() {
 
 function saveCart() {
   try {
-    localStorage.setItem(
-      CART_STORAGE_KEY,
-      JSON.stringify(cart)
-    );
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
   } catch {
-    showToast("Keranjang tidak dapat disimpan.");
+    showToast("Keranjang tidak dapat disimpan di browser ini.");
   }
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+function setBodyLock() {
+  document.body.classList.toggle(
+    "no-scroll",
+    $("#varian-modal").classList.contains("open") ||
+    $("#cart-overlay").classList.contains("open")
+  );
+}
+
+function resetChips(selector, value) {
+  $$(".chip", $(selector)).forEach(chip => {
+    chip.classList.toggle("active", chip.dataset.val === value);
+  });
+}
+
+function openVariant(productId) {
+  const product = products[productId];
+  if (!product) return;
+
+  selectedProductId = productId;
+  selectedFlavor = product.flavors[0];
+
+  $("#modal-img").src = product.image;
+  $("#modal-img").alt = product.name;
+  $("#modal-title").textContent = product.name;
+  $("#modal-desc").textContent = product.description;
+  $("#modal-price").textContent = rupiah(product.price);
+  $("#flavor-options").innerHTML = "";
+
+  product.flavors.forEach((flavor, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `chip${index === 0 ? " active" : ""}`;
+    button.textContent = flavor;
+    button.dataset.val = flavor;
+
+    button.addEventListener("click", () => {
+      selectedFlavor = flavor;
+      $$("#flavor-options .chip").forEach(chip => {
+        chip.classList.toggle("active", chip === button);
+      });
+    });
+
+    $("#flavor-options").append(button);
+  });
+
+  const isFood = product.type === "food";
+
+  $("#flavor-heading").textContent = isFood
+    ? "Pilihan menu"
+    : "Varian rasa";
+
+  $("#temperature-group").hidden = isFood;
+  $("#sugar-group").hidden = isFood;
+
+  resetChips("#temp-options", "Ice (Dingin)");
+  resetChips("#sugar-options", "Normal");
+
+  $("#varian-modal").classList.add("open");
+  $("#varian-modal").setAttribute("aria-hidden", "false");
+
+  setBodyLock();
+  $("#close-modal").focus();
+}
+
+function closeVariant() {
+  $("#varian-modal").classList.remove("open");
+  $("#varian-modal").setAttribute("aria-hidden", "true");
+  setBodyLock();
+}
+
+function addToCart() {
+  if (!selectedProductId || !selectedFlavor) return;
+
+  const product = products[selectedProductId];
+  const isFood = product.type === "food";
+
+  const temperature = isFood
+    ? "-"
+    : ($("#temp-options .chip.active")?.dataset.val || "Ice (Dingin)");
+
+  const sugar = isFood
+    ? "-"
+    : ($("#sugar-options .chip.active")?.dataset.val || "Normal");
+
+  const key = [
+    selectedProductId,
+    selectedFlavor,
+    temperature,
+    sugar
+  ].join("|");
+
+  const existing = cart.find(item => item.key === key);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      key,
+      productId: selectedProductId,
+      flavor: selectedFlavor,
+      temperature,
+      sugar,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  renderCart();
+  closeVariant();
+  showToast(`${product.name} ditambahkan ke keranjang.`);
 }
 
 function cartTotal() {
@@ -111,9 +256,7 @@ function cartTotal() {
 }
 
 function cartCount() {
-  return cart.reduce((sum, item) =>
-    sum + item.quantity, 0
-  );
+  return cart.reduce((sum, item) => sum + item.quantity, 0);
 }
 
 function renderCart() {
@@ -122,7 +265,6 @@ function renderCart() {
 
   $("#cart-count").textContent = cartCount();
   $("#cart-total").textContent = rupiah(cartTotal());
-
   $("#cart-empty").hidden = cart.length > 0;
   list.hidden = cart.length === 0;
   $("#checkout-button").disabled = cart.length === 0;
@@ -143,13 +285,12 @@ function renderCart() {
     title.textContent = product.name;
 
     const detail = document.createElement("p");
-    detail.textContent =
-      `${item.flavor} · ${item.temperature} · ${item.sugar}`;
+    detail.textContent = product.type === "food"
+      ? `Pilihan: ${item.flavor}`
+      : `${item.flavor} · ${item.temperature} · ${item.sugar}`;
 
     const price = document.createElement("strong");
-    price.textContent = rupiah(
-      product.price * item.quantity
-    );
+    price.textContent = rupiah(product.price * item.quantity);
 
     const controls = document.createElement("div");
     controls.className = "quantity-control";
@@ -158,9 +299,7 @@ function renderCart() {
     minus.type = "button";
     minus.textContent = "−";
     minus.setAttribute("aria-label", `Kurangi ${product.name}`);
-    minus.addEventListener("click", () =>
-      changeQuantity(item.key, -1)
-    );
+    minus.addEventListener("click", () => changeQuantity(item.key, -1));
 
     const qty = document.createElement("span");
     qty.textContent = item.quantity;
@@ -169,21 +308,16 @@ function renderCart() {
     plus.type = "button";
     plus.textContent = "+";
     plus.setAttribute("aria-label", `Tambah ${product.name}`);
-    plus.addEventListener("click", () =>
-      changeQuantity(item.key, 1)
-    );
+    plus.addEventListener("click", () => changeQuantity(item.key, 1));
 
     controls.append(minus, qty, plus);
-
     info.append(title, detail, price, controls);
 
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove-item";
     remove.textContent = "Hapus";
-    remove.addEventListener("click", () =>
-      removeItem(item.key)
-    );
+    remove.addEventListener("click", () => removeItem(item.key));
 
     article.append(img, info, remove);
     list.append(article);
@@ -213,145 +347,10 @@ function removeItem(key) {
   showToast("Produk dihapus dari keranjang.");
 }
 
-
-/* ================= NOTIFIKASI ================= */
-
-function showToast(message) {
-  const toast = $("#toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
-
-
-/* ================= PILIHAN VARIAN ================= */
-
-function openVariant(productId) {
-  const product = products[productId];
-  if (!product) return;
-
-  selectedProductId = productId;
-  selectedFlavor = product.flavors[0];
-
-  $("#modal-img").src = product.image;
-  $("#modal-img").alt = product.name;
-  $("#modal-title").textContent = product.name;
-  $("#modal-desc").textContent = product.description;
-  $("#modal-price").textContent = rupiah(product.price);
-
-  $("#flavor-options").innerHTML = "";
-
-  product.flavors.forEach((flavor, index) => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className =
-      `chip${index === 0 ? " active" : ""}`;
-
-    button.textContent = flavor;
-    button.dataset.val = flavor;
-
-    button.addEventListener("click", () => {
-      selectedFlavor = flavor;
-
-      $$("#flavor-options .chip").forEach(chip => {
-        chip.classList.toggle("active", chip === button);
-      });
-    });
-
-    $("#flavor-options").append(button);
-  });
-
-  resetChips("#temp-options", "Ice (Dingin)");
-  resetChips("#sugar-options", "Normal");
-
-  $("#varian-modal").classList.add("open");
-  $("#varian-modal").setAttribute("aria-hidden", "false");
-
-  setBodyLock();
-  $("#close-modal").focus();
-}
-
-function resetChips(selector, value) {
-  $$(".chip", $(selector)).forEach(chip => {
-    chip.classList.toggle(
-      "active",
-      chip.dataset.val === value
-    );
-  });
-}
-
-function closeVariant() {
-  $("#varian-modal").classList.remove("open");
-  $("#varian-modal").setAttribute("aria-hidden", "true");
-  setBodyLock();
-}
-
-function addToCart() {
-  if (!selectedProductId || !selectedFlavor) return;
-
-  const product = products[selectedProductId];
-
-  const temperature =
-    $("#temp-options .chip.active")?.dataset.val ||
-    "Ice (Dingin)";
-
-  const sugar =
-    $("#sugar-options .chip.active")?.dataset.val ||
-    "Normal";
-
-  const key = [
-    selectedProductId,
-    selectedFlavor,
-    temperature,
-    sugar
-  ].join("|");
-
-  const existing = cart.find(item => item.key === key);
-
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({
-      key,
-      productId: selectedProductId,
-      flavor: selectedFlavor,
-      temperature,
-      sugar,
-      quantity: 1
-    });
-  }
-
-  saveCart();
-  renderCart();
-  closeVariant();
-
-  showToast(`${product.name} ditambahkan ke keranjang.`);
-}
-
-
-/* ================= TAMPILAN KERANJANG ================= */
-
-function setBodyLock() {
-  document.body.classList.toggle(
-    "no-scroll",
-    $("#varian-modal").classList.contains("open") ||
-    $("#cart-overlay").classList.contains("open")
-  );
-}
-
 function openCart() {
   renderCart();
-
   $("#cart-overlay").classList.add("open");
   $("#cart-overlay").setAttribute("aria-hidden", "false");
-
   setBodyLock();
   $("#close-cart").focus();
 }
@@ -359,21 +358,15 @@ function openCart() {
 function closeCart() {
   $("#cart-overlay").classList.remove("open");
   $("#cart-overlay").setAttribute("aria-hidden", "true");
-
   setBodyLock();
 }
-
-
-/* ================= CHECKOUT WHATSAPP ================= */
 
 function validWhatsAppNumber() {
   if (
     !/^\d{10,15}$/.test(STORE_WHATSAPP) ||
-    STORE_WHATSAPP === "6281234567890"
+    STORE_WHATSAPP === "6285895940919"
   ) {
-    showToast(
-      "Nomor WhatsApp kedai belum diatur di script.js."
-    );
+    showToast("Nomor WhatsApp kedai belum diatur. Edit STORE_WHATSAPP di script.js.");
     return false;
   }
 
@@ -396,32 +389,26 @@ function checkout() {
     const product = products[item.productId];
 
     return `${index + 1}. ${product.name}
-Varian: ${item.flavor}
-Penyajian: ${item.temperature}
-Gula: ${item.sugar}
-Jumlah: ${item.quantity}
-Subtotal: ${rupiah(product.price * item.quantity)}`;
+   Pilihan: ${item.flavor}${
+     product.type === "food"
+       ? ""
+       : `\n   Penyajian: ${item.temperature}\n   Gula: ${item.sugar}`
+   }
+   Jumlah: ${item.quantity}
+   Subtotal: ${rupiah(product.price * item.quantity)}`;
   });
 
-  const message = `Halo Cangkir Hayfa, saya ingin memesan:
-
-${lines.join("\n\n")}
-
-TOTAL: ${rupiah(cartTotal())}
-
-Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
+  const message =
+    `Halo Cangkir Hayfa, saya ingin memesan:\n\n` +
+    `${lines.join("\n\n")}\n\n` +
+    `TOTAL: ${rupiah(cartTotal())}\n\n` +
+    `Mohon konfirmasi ketersediaan dan cara pembayarannya. Terima kasih.`;
 
   sendWhatsApp(message);
 }
 
-
-/* ================= PENCARIAN MENU ================= */
-
 function filterMenu() {
-  const query = $("#menu-search").value
-    .trim()
-    .toLowerCase();
-
+  const query = $("#menu-search").value.trim().toLowerCase();
   const category =
     $("#category-filters .active")?.dataset.category || "all";
 
@@ -432,8 +419,7 @@ function filterMenu() {
       card.textContent.toLowerCase().includes(query);
 
     const matchesCategory =
-      category === "all" ||
-      card.dataset.category === category;
+      category === "all" || card.dataset.category === category;
 
     card.hidden = !(matchesText && matchesCategory);
 
@@ -443,10 +429,7 @@ function filterMenu() {
   $("#no-menu-result").hidden = visible !== 0;
 }
 
-
-/* ================= EVENT LISTENER ================= */
-
-// Tombol produk dan modal
+// Event produk dan pilihan modal
 document.addEventListener("click", event => {
   const productButton = event.target.closest(".btn-varian");
 
@@ -478,23 +461,12 @@ document.addEventListener("click", event => {
 
 $("#add-to-cart-btn").addEventListener("click", addToCart);
 $("#close-modal").addEventListener("click", closeVariant);
-
-$("#shopping-cart-button").addEventListener("click", event => {
-  event.preventDefault();
-  openCart();
-});
-
+$("#shopping-cart-button").addEventListener("click", openCart);
 $("#close-cart").addEventListener("click", closeCart);
 $("#checkout-button").addEventListener("click", checkout);
+$("#continue-shopping").addEventListener("click", closeCart);
 
-$("#continue-shopping").addEventListener(
-  "click",
-  closeCart
-);
-
-
-/* ================= FILTER KATEGORI ================= */
-
+// Pencarian dan filter menu
 $("#menu-search").addEventListener("input", filterMenu);
 
 $$("#category-filters .filter-chip").forEach(button => {
@@ -507,22 +479,16 @@ $$("#category-filters .filter-chip").forEach(button => {
   });
 });
 
-$("#search-button").addEventListener("click", event => {
-  event.preventDefault();
-
+$("#search-button").addEventListener("click", () => {
   $("#menu-search").focus();
-
   document.querySelector("#menu").scrollIntoView({
     behavior: "smooth"
   });
 });
 
-
-/* ================= NAVIGASI MOBILE ================= */
-
+// Navigasi mobile
 $("#hamburger-menu").addEventListener("click", () => {
   const nav = $("#navbar-nav");
-
   const isOpen = nav.classList.toggle("open");
 
   $("#hamburger-menu").setAttribute(
@@ -534,17 +500,11 @@ $("#hamburger-menu").addEventListener("click", () => {
 $$("#navbar-nav a").forEach(link => {
   link.addEventListener("click", () => {
     $("#navbar-nav").classList.remove("open");
-
-    $("#hamburger-menu").setAttribute(
-      "aria-expanded",
-      "false"
-    );
+    $("#hamburger-menu").setAttribute("aria-expanded", "false");
   });
 });
 
-
-/* ================= FORM KONTAK ================= */
-
+// Form kontak diarahkan ke WhatsApp
 $("#contact-form").addEventListener("submit", event => {
   event.preventDefault();
 
@@ -559,9 +519,7 @@ $("#contact-form").addEventListener("submit", event => {
   );
 });
 
-
-/* ================= KEYBOARD ================= */
-
+// Tombol Escape menutup dialog
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeVariant();
@@ -569,13 +527,8 @@ document.addEventListener("keydown", event => {
   }
 });
 
-
-/* ================= INISIALISASI ================= */
-
 $("#year").textContent = new Date().getFullYear();
 
 renderCart();
 
-if (window.feather) {
-  feather.replace();
-}
+if (window.feather) feather.replace();
