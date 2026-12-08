@@ -156,7 +156,8 @@ function validWhatsAppNumber() {
 function sendWhatsApp(message) {
   if (!validWhatsAppNumber()) return;
   const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  // Navigasi pada tab yang sama agar tidak diblokir oleh pemblokir pop-up browser.
+  window.location.href = url;
 }
 function checkout() {
   if (!cart.length) return;
@@ -223,13 +224,8 @@ function submitCheckout(event) {
     : "Menunggu pembayaran tunai saat pengambilan di kedai";
   const message = `Halo Cangkir Hayfa, saya ingin memesan.\n\nID PESANAN: ${orderId}\nNama: ${name}\nWhatsApp: ${phone}\nPenerimaan: ${fulfillmentText}\nPembayaran: ${paymentText}\n\n${lines.join("\n\n")}\n\nTOTAL: ${rupiah(cartTotal())}\n\nSTATUS AWAL: ${initialStatus}\nMohon konfirmasi pesanan saya. Terima kasih.`;
   const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-  closeCheckout();
-  closeCart();
-  cart = [];
-  saveCart();
-  renderCart();
-  showToast("Detail pesanan disiapkan. Selesaikan pengiriman pesan di WhatsApp.");
+  // Buka WhatsApp pada tab yang sama. window.open dapat diblokir browser.
+  window.location.href = url;
 }
 function filterMenu() {
   const query = $("#menu-search").value.trim().toLowerCase();
