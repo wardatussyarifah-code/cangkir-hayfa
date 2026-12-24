@@ -5,15 +5,18 @@
 */
 const STORE_WHATSAPP = "6285895940919"; // Nomor WhatsApp admin Cangkir Hayfa.
 const CART_STORAGE_KEY = "cangkirHayfaCart_v1";
-// ================= KONEKSI SUPABASE =================
+// ============ KONEKSI SUPABASE ============
 const SUPABASE_URL = "https://sbmlaketuoskdnvacvox.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_U_6dtRFk2ZNSPx7Kwa3iBw_faF5rKma";
+
+const SUPABASE_ANON_KEY = "sb_publishable_U_6dtRFk2ZNSPx7Kwa3iBw_faF5rKma ";
+
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
 
 console.log("Koneksi Supabase berhasil disiapkan!");
+// ==========================================
 const products = {
   espresso: { name: "Espresso", price: 15000, image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=85", description: "Karakter kopi pekat dengan rasa yang intens.", flavors: ["Original", "Vanilla", "Hazelnut"] },
   cappuccino: { name: "Cappuccino", price: 20000, image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=85", description: "Espresso berpadu susu dan foam lembut.", flavors: ["Original", "Vanilla", "Caramel"] },
