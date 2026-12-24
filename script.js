@@ -5,7 +5,15 @@
 ============================================================ */
 
 const STORE_WHATSAPP = "6285895940919";
-const CART_STORAGE_KEY = "cangkirHayfaCart_v1";
+// SISTEM KERANJANG BELANJA
+
+let cart = [];
+
+const cartItemsContainer = document.getElementById("cart-items");
+const cartEmptyMessage = document.getElementById("cart-empty");
+const cartTotalElement = document.getElementById("cart-total");
+const cartCountElement = document.getElementById("cart-count");
+const toastElement = document.getElementById("toast");
 
 const products = Object.fromEntries([
   {
